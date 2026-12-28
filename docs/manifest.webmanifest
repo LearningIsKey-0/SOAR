@@ -1,0 +1,17 @@
+{
+  "name": "LearnSOAR \u2014 Black Edition",
+  "short_name": "LearnSOAR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "description": "Manual SOAR learning and revision tracker",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

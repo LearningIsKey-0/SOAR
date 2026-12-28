@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10"><meta name="description" content="Manual SOAR learning academy and revision tracker">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>LearnSOAR — Black Edition</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">LS</div><div><b>LearnSOAR</b><small>BLACK EDITION</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav" data-view="roadmap"><span>☷</span> Learning roadmap</button>
+    <button class="nav" data-view="notes"><span>▤</span> My notes</button>
+    <button class="nav" data-view="revision"><span>↻</span> Sunday revision</button>
+    <div class="side-label">TRACKING</div>
+    <button class="nav" data-view="analytics"><span>▥</span> Analytics</button>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Offline-first · Saved on this device</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">SOAR DEVELOPER ACADEMY</div><div class="page-title" id="pageTitle">Dashboard</div></div><div class="top-actions"><span class="date-pill" id="todayLabel"></span><div class="avatar">S</div></div></header>
+    <section class="view active" id="dashboard">
+      <div class="welcome"><div><div class="eyebrow">YOUR LEARNING COMMAND CENTER</div><h1>Build your SOAR skills.<br><span>One day at a time.</span></h1><p>Learn the concepts, save your own notes, and review your progress every Sunday.</p></div><div class="welcome-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="core">SOAR</div></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-head">Topics completed <span>✓</span></div><strong id="completedCount">0</strong><small>of 18 roadmap topics</small><div class="mini-track"><i id="overallBar"></i></div></article>
+        <article class="stat-card"><div class="stat-head">Notes saved <span>▤</span></div><strong id="notesCount">0</strong><small>topics with your notes</small></article>
+        <article class="stat-card"><div class="stat-head">Current streak <span>↗</span></div><strong id="streakCount">0 <em>days</em></strong><small>based on completed study days</small></article>
+        <article class="stat-card"><div class="stat-head">Roadmap progress <span>◉</span></div><strong id="progressPct">0%</strong><small>overall completion</small></article>
+      </div>
+      <div class="section-row"><div><div class="eyebrow">TODAY'S FOCUS</div><h2 id="todayTopicTitle">Your next topic</h2></div><button class="text-btn" data-goto="roadmap">View roadmap →</button></div>
+      <article class="today-card"><div class="today-icon">⌁</div><div class="today-copy"><span class="tag" id="todayWeek">WEEK 1</span><h3 id="todayTopicName">Networking Foundations</h3><p id="todayTopicDesc"></p><div class="today-meta"><span>◷ Suggested: 45–60 min</span><span>✎ Add your own notes</span></div></div><button class="primary-btn" id="openToday">Open topic <span>→</span></button></article>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">CONSISTENCY</div><h3>Weekly activity</h3></div><span class="muted">Last 7 days</span></div><div class="chart-wrap"><div class="y-labels"><span>3</span><span>2</span><span>1</span><span>0</span></div><div class="bar-chart" id="weeklyChart"></div></div></article>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">ROADMAP</div><h3>Completion overview</h3></div></div><div class="donut-row"><div class="donut" id="donut"><div><b id="donutPct">0%</b><small>complete</small></div></div><div class="legend"><div><i class="legend-done"></i>Completed <b id="legendDone">0</b></div><div><i class="legend-pending"></i>Remaining <b id="legendPending">18</b></div></div></div></article>
+      </div>
+      <div class="section-row"><div><div class="eyebrow">UP NEXT</div><h2>Continue learning</h2></div><button class="text-btn" data-goto="roadmap">All topics →</button></div>
+      <div class="next-list" id="nextList"></div>
+    </section>
+    <section class="view" id="roadmap"><div class="view-intro"><div class="eyebrow">18 TOPICS · 3 WEEKS</div><h1>Learning roadmap</h1><p>Follow the sequence or open any topic. Sunday is reserved for revision.</p></div><div id="roadmapList"></div></section>
+    <section class="view" id="notes"><div class="view-intro"><div class="eyebrow">YOUR PERSONAL KNOWLEDGE BASE</div><h1>My notes</h1><p>Your notes and short versions stay in this browser on this device.</p></div><div class="notes-layout"><div class="topic-picker" id="notesPicker"></div><div class="panel editor-panel"><div class="editor-top"><div><div class="eyebrow">STUDY NOTES</div><h2 id="editorTitle">Select a topic</h2></div><span class="save-state" id="saveState">Local storage</span></div><label for="notesInput">Your detailed notes</label><textarea id="notesInput" placeholder="Paste your notes here. You can include explanations, commands, examples and links..."></textarea><label for="shortInput">My short version for Sunday</label><textarea id="shortInput" class="short-area" placeholder="Write a concise summary in your own words. Add the most important points to remember..."></textarea><div class="editor-actions"><span class="muted" id="wordCount">0 words</span><button class="primary-btn" id="saveNotes">Save notes</button></div></div></div></section>
+    <section class="view" id="revision"><div class="view-intro"><div class="eyebrow">WEEKLY KNOWLEDGE CHECK</div><h1>Sunday revision</h1><p>Review the notes and short versions saved for this week's topics.</p></div><div class="revision-banner"><div class="revision-symbol">↻</div><div><b>Your weekly recap</b><p>Choose a week to build a clean revision sheet from your saved short versions.</p></div><select id="weekSelect"><option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option></select></div><div class="revision-actions"><button class="primary-btn" id="buildRevision">Build revision sheet</button><button class="secondary-btn" id="printRevision">Print / Save as PDF</button></div><div id="revisionOutput" class="revision-output"><div class="empty-state">Your revision sheet will appear here. Save short versions in My Notes, then select “Build revision sheet”.</div></div></section>
+    <section class="view" id="analytics"><div class="view-intro"><div class="eyebrow">MEASURE YOUR CONSISTENCY</div><h1>Learning analytics</h1><p>A clear view of completed topics, saved notes and study activity.</p></div><div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-head">Completion</div><strong id="aCompletion">0%</strong><small>of the full roadmap</small></article><article class="stat-card"><div class="stat-head">Topics completed</div><strong id="aTopics">0</strong><small>completed topics</small></article><article class="stat-card"><div class="stat-head">Notes coverage</div><strong id="aNotes">0%</strong><small>topics with saved notes</small></article></div><article class="panel"><div class="panel-heading"><div><div class="eyebrow">WEEK BY WEEK</div><h3>Topic completion</h3></div></div><div class="week-bars" id="weekBars"></div></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">ALL TOPICS</div><h3>Progress by topic</h3></div></div><div id="progressRows"></div></article></section>
+    <footer>LEARN SOAR · BLACK EDITION <span>Built for focused, consistent learning.</span></footer>
+  </main>
+</div>
+<dialog id="topicDialog"><div class="dialog-head"><div><div class="eyebrow" id="dialogWeek">WEEK 1</div><h2 id="dialogTitle"></h2></div><button class="close-btn" id="closeDialog">×</button></div><p id="dialogDesc" class="dialog-desc"></p><div class="objectives"><b>What to cover</b><ul id="dialogObjectives"></ul></div><div class="dialog-tip">Study the topic, paste your learning notes, and add a short version for Sunday revision.</div><div class="dialog-actions"><button class="secondary-btn" id="dialogNotes">Open notes</button><button class="primary-btn" id="toggleComplete">Mark complete</button></div></dialog>
+<script src="app.js"></script>
+</body></html>
